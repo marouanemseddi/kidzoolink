@@ -1,0 +1,42 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  .filter-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+    flex: 1;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #333;
+  }
+
+  select {
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    font-size: 0.95rem;
+  }
+
+  .order-options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    label {
+      font-weight: normal;
+      font-size: 0.9rem;
+    }
+
+    input[type="radio"] {
+      margin-right: 5px;
+    }
+  }
+}

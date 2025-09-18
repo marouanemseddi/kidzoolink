@@ -1,0 +1,36 @@
+<div class="filters">
+  <div class="filter-item">
+    <label>Clients</label>
+    <select [(ngModel)]="selectedClient" (change)="onChange()">
+      <option value="">Tous</option>
+      <option *ngFor="let client of clients" [value]="client">{{ client }}</option>
+    </select>
+  </div>
+
+  <div class="filter-item">
+    <label>Statuts</label>
+    <select [(ngModel)]="selectedStatus" (change)="onChange()">
+      <option value="">Tous</option>
+      <option value="payée">Payée</option>
+      <option value="non-payée">Non payée</option>
+    </select>
+  </div>
+
+  <div class="filter-item">
+    <label>Types</label>
+    <select [(ngModel)]="selectedType" (change)="onChange()">
+      <option value="">Tous</option>
+      <option value="jeu">Jeu</option>
+      <option value="application">Application</option>
+      <option value="club">Club</option>
+    </select>
+  </div>
+
+  <div class="filter-item">
+    <label>Ordre</label>
+    <div class="order-options">
+      <label><input type="radio" name="order" value="date" [(ngModel)]="order" (change)="onChange()"> Date Paiement</label>
+      <label><input type="radio" name="order" value="montant" [(ngModel)]="order" (change)="onChange()"> Montant</label>
+    </div>
+  </div>
+</div>

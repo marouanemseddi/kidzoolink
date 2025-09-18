@@ -1,0 +1,63 @@
+
+<table border="1" cellpadding="5" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Numéro facture</th>
+      <th>Client</th>
+      <th>Montant total</th>
+      <th>Date facture</th>
+      <th>paiement </th>
+   
+      <th>Date paiement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let facture of filteredFactures" >
+      <td>{{ facture.numerofacture }}</td>
+       <td>{{ facture.clientNom }}</td>
+
+      <td>{{ facture.montantTotal | currency:'dt' }}</td>
+      <td>{{ facture.dateFacture | date:'dd/MM/yyyy' }}</td>
+<td>
+  <ng-container [ngSwitch]="paymentStatus(facture)">
+    <i *ngSwitchCase="'paid'" class="fas fa-check-circle text-success" title="Payée"></i>
+    <i *ngSwitchCase="'unpaid'" class="fas fa-times-circle text-danger" title="Non payée"></i>
+    <span *ngSwitchCase="'partial'">{{ remainingAmount(facture) | number:'1.2-2' }} DT</span>
+  </ng-container>
+</td>
+
+
+
+
+
+   
+
+
+    <!-- ✅ Si payée : "-", sinon calcule montant restant -->
+  
+
+    <td>
+      <ng-container *ngIf="paymentStatus(facture) === 'paid'; else noPaidDate">
+        {{ (facture.datePaiement || facture.dateFacture) | date:'dd/MM/yyyy' }}
+      </ng-container>
+      <ng-template #noPaidDate>-</ng-template>
+    </td>
+    <!-- ✅ Si payée : affiche date paiement, sinon "-" -->
+  
+  
+      <td>    <!-- Dans table.component.html ou un fichier similaire -->
+<button (click)="voirDetail(facture.numerofacture)">👁️ Voir détails</button>
+
+
+      </td>
+<td>
+     <div class="action-buttons">
+      <button (click)="editFacture(facture)">✏️ Modifier</button>
+         <button (click)="deleteFacture(facture)">🗑️ Supprimer</button>
+        </div>
+      </td>
+
+
+    </tr>
+  </tbody>
+</table>

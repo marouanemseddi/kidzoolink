@@ -1,0 +1,111 @@
+<div class="header" #factureDetail>
+  <div class="societe-infos">
+    <div>
+      <h2 class="text-xl font-bold">Société:</h2>
+      <p class="text-sm">Kidzoolink</p>
+      <p class="text-sm">Matricule Fiscale: 1479261B/A/M/000</p>
+      <p class="text-sm">Téléphone: +216 96 366 867</p>
+      <p class="text-sm">Adresse: 37 Route Mharza Km3, Sfax</p>
+    </div>
+    <img src="/assets/kidzoolink-logo.png" alt="Logo" />
+  </div>
+
+  <div class="facture-toolbar">
+    <h1 class="facture-title">FACTURE</h1>
+    <div class="facture-actions">
+      <button *ngIf="selectedFacture?.estPayee" class="action-btn-success" title="Payée">
+        <i class="fas fa-check-circle"></i>
+      </button>
+      <button *ngIf="!selectedFacture?.estPayee && selectedFacture?.montantpaye === 0" class="action-btn-danger" title="Non payée">
+        <i class="fas fa-times-circle"></i>
+      </button>
+      <button *ngIf="!selectedFacture?.estPayee && selectedFacture?.montantpaye > 0" class="action-btn-warning" title="En attente">
+        <i class="fas fa-pause-circle"></i>
+      </button>
+      <button class="action-btn-pdf" (click)="exportPDF()" title="Télécharger PDF">
+        <i class="fas fa-file-pdf"></i>
+      </button>
+     
+    </div>
+  </div>
+
+  <p><strong>N° {{ selectedFacture?.numerofacture || 'N/A' }}</strong></p>
+</div>
+
+<form [formGroup]="factureForm" *ngIf="selectedFacture">
+  <div class="form-group">
+    <label for="clientNom">Nom Client :</label>
+    <input id="clientNom" type="text" formControlName="clientNom" />
+  </div>
+
+  <div class="form-group">
+    <label for="adresse">Adresse :</label>
+    <input id="adresse" type="text" formControlName="adresse" readonly />
+  </div>
+
+  <div class="form-group">
+    <label for="matriculeFiscale">Matricule Fiscale :</label>
+    <input id="matriculeFiscale" type="text" formControlName="matriculeFiscale" />
+  </div>
+
+  <table class="facture-table">
+    <thead>
+      <tr>
+        <th>Désignation</th>
+        <th>Quantité</th>
+        <th>PU HT</th>
+        <th>Remise</th>
+        <th>Total HT</th>
+      </tr>
+    </thead>
+    <tbody formArrayName="lignes">
+      <tr *ngFor="let ligne of lignes.controls; let i = index" [formGroupName]="i">
+        <td><input formControlName="designation" /></td>
+        <td><input type="number" formControlName="quantite" /></td>
+        <td><input type="number" formControlName="puht" /></td>
+        <td><input type="number" formControlName="remise" /></td>
+        <td>
+          {{
+            (ligne.value.quantite * ligne.value.puht * (1 - ligne.value.remise / 100)) | number:'1.2-2'
+          }}
+        </td>
+      </tr>
+      <tr *ngIf="lignes.controls.length === 0">
+        <td colspan="5" style="text-align: center; padding: 20px; color: #666;">
+          <p>Aucune ligne de facture trouvée</p>
+          <p style="font-size: 12px;">Debug: {{ lignes.controls.length }} lignes chargées</p>
+          <p style="font-size: 12px;">selectedFacture.lignes: {{ selectedFacture?.lignes?.length || 0 }}</p>
+          
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <div class="totaux">
+    <p>Total HT: {{ totalHT | number:'1.3-3' }}</p>
+    <p>TVA 19%: {{ tva | number:'1.3-3' }}</p>
+    <p>Timbre fiscal: {{ timbre | number:'1.3-3' }}</p>
+    <p class="font-bold text-lg">Total TTC: {{ totalTTC | number:'1.3-3' }}</p>
+  </div>
+
+  <div class="form-group montant-paye">
+    <label for="montantPaye">Montant payé :</label>
+    <input id="montantPaye" type="number" formControlName="montantPaye" />
+  </div>
+
+  <div class="total-lettres">
+    <p>La présente facture est arrêtée au montant de :</p>
+    <p class="italic font-medium">{{ montantTTCEnLettres }}</p>
+  </div>
+
+  <div class="footer">
+    <div class="date-locale">
+      <span>Tunis le {{ today | date: 'dd/MM/yyyy' }}</span>
+    </div>
+    <p class="right">Signature :</p>
+  </div>
+
+ 
+
+</form>

@@ -1,0 +1,21 @@
+<h2>Les factures</h2>
+
+<div class="top-section">
+<div class="search-section">
+  <input type="text" [(ngModel)]="searchTerm" placeholder="Chercher des Factures" />
+  <button><i class="material-icons">search</i></button>
+</div>
+
+  <button class="add-button" (click)="ajouterFacture()">+ Ajouter facture</button>
+    <button class="add-button" (click)="ajouterClient()">+ Ajouter client</button>
+</div>
+
+
+<app-filter-facture 
+    [clients]="clients" 
+    (filterChanged)="onFilterChanged($event)">
+</app-filter-facture>
+
+<app-facture-table [factures]="filteredFactures"></app-facture-table>
+
+

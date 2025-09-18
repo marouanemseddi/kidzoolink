@@ -1,0 +1,94 @@
+:host {
+  display: block;
+  padding: 2rem;
+  background-color: #f9f9f9;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.top-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+
+  .search-section {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    input[type="text"] {
+      padding: 0.6rem 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      min-width: 250px;
+      font-size: 0.95rem;
+    }
+
+    button {
+      background-color: #1976d2;
+      color: white;
+      border: none;
+      padding: 0.6rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+
+      i {
+        font-size: 1.2rem;
+      }
+
+      &:hover {
+        background-color: #125ca1;
+      }
+    }
+  }
+
+  .add-button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #3e8e41;
+    }
+  }
+}
+
+.order-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+
+    input[type="radio"] {
+      margin: 0;
+    }
+  }
+}
+
+/* Tu peux adapter ces sélecteurs si tu veux cibler le tableau ou les composants enfants */
+app-filter-facture {
+  margin-bottom: 1.5rem;
+}
+
+app-facture-table {
+  margin-top: 1.5rem;
+  display: block;
+}

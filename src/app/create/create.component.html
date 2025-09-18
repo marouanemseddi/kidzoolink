@@ -1,0 +1,135 @@
+<form [formGroup]="factureForm">
+
+  <div class="header">
+    <div class="societe-infos">
+      <div>
+        <h2 class="text-xl font-bold">Société:</h2>
+        <p class="text-sm">Kidzoolink</p>
+        <p class="text-sm">Matricule Fiscale: 1479261B/A/M/000</p>
+        <p class="text-sm">Téléphone: +216 96 366 867</p>
+        <p class="text-sm">Adresse: 37 Route Mharza Km3, Sfax</p>
+      </div>
+      <img src="/assets/kidzoolink-logo.png" alt="Logo">
+    </div>
+
+    <div class="facture-toolbar">
+      <h1 class="facture-title">FACTURE</h1>
+    </div>
+
+    <p>N° {{ factureForm.get('numerofacture')?.value }}</p>
+  </div>
+
+  <div class="form-group">
+    <select formControlName="clientId" (change)="onClientIdSelected()">
+      <option value="">Nom Client</option>
+      <option *ngFor="let c of clients" [value]="(c.Id || c.id)">{{ c.name || c.Name }}</option>
+    </select>
+  </div>
+
+  
+  <div class="form-group">
+    <label>Adresse :</label>
+    <input type="text" formControlName="adresse" placeholder="Adresse du client" readonly>
+  </div>
+
+  <div class="form-group">
+    <label>Matricule Fiscale :</label>
+    <input type="text" formControlName="matriculeFiscale" placeholder="Matricule fiscale" readonly>
+  </div>
+
+  <table class="facture-table">
+    <thead class="bg-gray-100">
+      <tr>
+         <th>Type</th>
+        <th>🠗 Désignation</th>
+        <th>Quantité</th>
+        <th>PUHT</th>
+        <th>Remise</th>
+       
+        <th>Total HT</th>
+      </tr>
+    </thead>
+    <tbody formArrayName="lignes">
+      <tr *ngFor="let ligne of lignes.controls; let i = index" [formGroupName]="i">
+         <td>
+           <select formControlName="type" (change)="onTypeChange(i)">
+            <option value="application">Application</option>
+            <option value="jeu">Jeu</option>
+            <option value="club">Club</option>
+          </select>
+        </td>
+        <td><input formControlName="designation" class="w-full border p-1" /></td>
+        <td><input type="number" formControlName="quantite" class="w-full border p-1" /></td>
+        <td><input type="number" formControlName="puht" class="w-full border p-1" /></td>
+        <td><input type="number" formControlName="remise" class="w-full border p-1" /></td>
+       
+        <td class="text-center">
+          {{
+            (ligne.value.quantite * ligne.value.puht * (1 - ligne.value.remise / 100)).toFixed(3)
+          }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button 
+    type="button"
+    (click)="ajouterLigne()" 
+    class="add-line-btn" 
+    [disabled]="!derniereLigneValide()"
+  >
+    ➕ Ajouter Ligne
+  </button>
+  <button 
+    type="button"
+    (click)="supprimerDerniereLigne()" 
+    class="add-line-btn" 
+    style="margin-left:8px; background:#e74c3c;"
+  >
+    ➖ Supprimer dernière ligne
+  </button>
+
+  <div class="totaux">
+    <p>Total HT: {{ totalHT | number:'1.2-2' }} DT</p>
+    <p>TVA 19%: {{ tva.toFixed(3) }}</p>
+    <p>Timbre fiscal: {{ timbre.toFixed(3) }}</p>
+    <p class="font-bold text-lg">Total TTC: {{ totalTTC.toFixed(3) }}</p>
+  </div>
+
+  <div class="form-group">
+    <label for="montantPaye">Montant payé</label>
+    <input
+      type="number"
+      id="montantPaye"
+      formControlName="montantPaye"
+      class="montant-input"
+    />
+    <p>Valeur : {{ factureForm.get('montantPaye')?.value }}</p>
+    <label style="display:inline-flex; align-items:center; gap:8px; margin-top:6px;">
+      <input type="checkbox" formControlName="facturePayee">
+      Facture payée
+      <span *ngIf="factureForm.get('facturePayee')?.value" style="margin-left:8px; font-weight:600;">= {{ totalTTC.toFixed(3) }}</span>
+    </label>
+  </div>
+
+</form>
+
+<div class="total-lettres">
+  <p>La présente facture est arrêtée au montant de :</p>
+  <p class="italic font-medium">Le montant TTC en lettre   {{ montantTTCEnLettres }}</p>
+</div>
+
+<div class="footer">
+  <div class="date-locale">
+    <span>Tunis le {{ today | date: 'dd/MM/yyyy' }}</span>
+  </div>
+  <p class="right">Signature :</p>
+</div>
+
+<div class="ligne-actions">
+  <textarea  [(ngModel)]="message"class="commentaire" placeholder="Ajouter un commentaire..."></textarea>
+  <div class="boutons-droite">
+    <button class="btn-save" type="button" (click)="enregistrer()">Enregistrer</button>
+    <button class="btn-mail" type="button" (click)="envoyerMail()">Envoyer Mail</button>
+  </div>
+</div>

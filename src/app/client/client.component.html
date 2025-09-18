@@ -1,0 +1,45 @@
+<header>
+  <img src="/assets/kidzoolink-logo.png" alt="Logo">
+</header>
+
+<div class="form-container">
+  <h2>Ajouter un client</h2>
+
+  <div class="logo-container">
+  <input type="file" (change)="onFileSelected($event)" />
+ 
+  </div>
+
+  <form (ngSubmit)="onSubmit()">
+    <div style="width: 100%;">
+      <label for="nomJE">Nom JE</label>
+<select id="nomJE" [(ngModel)]="client.nomJE" name="nomJE" (change)="onJESelected()" required>
+        <option value="" disabled selected>Choisir un nom</option>
+        <option *ngFor="let je of jeListFiltered" [value]="je.name">{{ je.name }}</option>
+      </select>
+    </div>
+    
+<div class="al">
+
+  <div>
+    <label>email</label>
+    <input type="text" placeholder="email" [(ngModel)]="client.Email" name="email" readonly />
+  </div>
+  <div>
+    <label>Téléphone</label>
+    <input type="text" placeholder="Téléphone" [(ngModel)]="client.phone" name="telephone" readonly />
+  </div>
+</div>
+<div>
+ 
+  <div class="form-field">
+      <label>matricule fiscale</label>
+    <input type="text" placeholder="Matricule fiscal" [(ngModel)]="client.matriculeFiscale" name="matriculeFiscale" required />
+    </div>
+    <div>
+      <label>Adresse </label>
+    <input type="text" placeholder="Adresse" [(ngModel)]="client.adresse" name="adresse2" required />
+</div></div>
+    <button type="submit" class="submit-btn">Enregistrer</button>
+  </form>
+</div>

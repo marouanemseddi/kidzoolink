@@ -1,0 +1,30 @@
+<h2>Modifier Facture</h2>
+
+<form (ngSubmit)="save()">
+  <label>Client :</label>
+  <input type="text"
+         [(ngModel)]="facture.clientNom"
+         name="clientNom"
+         list="clientsList"
+         (blur)="syncParentIdFromName()"
+         [ngModelOptions]="{ updateOn: 'blur' }"
+         autocomplete="off">
+  
+  <datalist id="clientsList">
+    <option *ngFor="let c of clients" [value]="c.name || c.Name"></option>
+  </datalist>
+  
+
+  <label>Montant Total :</label>
+  <input type="number" [(ngModel)]="facture.montantTotal" name="montantTotal">
+
+  <label>Montant Payé :</label>
+  <input type="number" [(ngModel)]="facture.montantpaye" name="montantPaye">
+    
+<label>status :</label>
+  <input type="number" [(ngModel)]="facture.estPayee" name="estPayee">
+  <label>Date :</label>
+  <input type="date" [(ngModel)]="facture.dateFacture" name="dateFacture">
+
+  <button type="submit">💾 Enregistrer</button>
+</form>
