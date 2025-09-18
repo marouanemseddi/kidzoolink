@@ -1,0 +1,10 @@
+@kidzoolink_HostAddress = http://localhost:5000
+
+GET {{kidzoolink_HostAddress}}/Invoice/
+Accept: application/json
+
+###
+GET {{kidzoolink_HostAddress}}/lineinvoice/
+Accept: application/json
+GET {{kidzoolink_HostAddress}}/client/
+Accept: application/json
